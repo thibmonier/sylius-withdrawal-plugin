@@ -38,7 +38,7 @@ final class TmonierSyliusWithdrawalExtension extends AbstractResourceExtension i
         // (e.g. notify_merchant: '%env(bool:...)%'), which boolean nodes reject.
         /** @var array{resources: array{withdrawal_request: array{classes: array{model: string}}}, rate_limit: array{enabled: bool, per_ip: int, per_email: int, interval: string, cache_pool: string}} $config */
         $config = $this->processConfiguration(new Configuration(), array_map(
-            static fn (array $config): array => array_intersect_key($config, ['resources' => true, 'rate_limit' => true]),
+            static fn (mixed $config): array => array_intersect_key((array) $config, ['resources' => true, 'rate_limit' => true]),
             $container->getExtensionConfig($this->getAlias()),
         ));
         $container->setParameter(
